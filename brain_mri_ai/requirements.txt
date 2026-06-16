@@ -1,0 +1,39 @@
+# Core
+torch>=2.1.0
+torchvision>=0.16.0
+
+# Medical imaging
+monai>=1.3.0
+nibabel>=5.1.0
+SimpleITK>=2.3.0
+
+# 2D model backbone
+timm>=0.9.0
+
+# Data
+numpy>=1.24.0
+pandas>=2.0.0
+Pillow>=10.0.0
+scikit-learn>=1.3.0
+scipy>=1.11.0
+h5py>=3.9.0
+
+# Visualization
+matplotlib>=3.7.0
+seaborn>=0.12.0
+opencv-python>=4.8.0
+
+# Config & logging
+PyYAML>=6.0
+omegaconf>=2.3.0
+wandb>=0.16.0
+tensorboard>=2.14.0
+tqdm>=4.66.0
+
+# Testing
+pytest>=7.4.0
+pytest-cov>=4.1.0
+
+# Utilities
+einops>=0.7.0
+albumentations>=1.3.0

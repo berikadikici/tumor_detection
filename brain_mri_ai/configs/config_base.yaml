@@ -1,0 +1,17 @@
+project:
+  name: brain_mri_project
+  seed: 42
+  device: auto
+
+paths:
+  data_root: ./data
+  output_root: ./outputs
+  checkpoint_root: ./checkpoints
+
+inference:
+  allowed_2d_extensions: [".png", ".jpg", ".jpeg", ".bmp"]
+  allowed_3d_extensions: [".nii", ".nii.gz"]
+
+logging:
+  use_wandb: false
+  use_tensorboard: true

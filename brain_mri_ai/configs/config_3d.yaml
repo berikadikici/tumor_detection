@@ -1,0 +1,47 @@
+task:
+  type: segmentation_3d
+  infer_tumor_presence_from_mask: true
+  tumor_presence_threshold: 1
+
+model:
+  name: unet_3d
+  in_channels: 4
+  out_channels: 4
+
+training:
+  batch_size: 1
+  epochs: 30
+  learning_rate: 0.0001
+  weight_decay: 0.00001
+  num_workers: 0
+  val_interval: 1
+
+data:
+  dataset_name: brats20
+  data_root: ./data/brats20
+  modalities: ["t1", "t1ce", "t2", "flair"]
+  roi_size: [128, 128, 96]
+  spatial_size: [128, 128, 96]
+  use_binary_mask: false
+  original_labels: [0, 1, 2, 4]
+  train_labels: [0, 1, 2, 3]
+  cache_dataset: false
+
+loss:
+  name: dice_ce
+  include_background: true
+  to_onehot_y: true
+  softmax: true
+
+postprocessing:
+  apply_softmax: true
+  argmax: true
+  remove_small_components: false
+
+evaluation:
+  primary_metric: dice
+  secondary_metrics: ["iou"]
+
+inference:
+  save_pred_mask: true
+  output_dir: ./outputs/3d_predictions
